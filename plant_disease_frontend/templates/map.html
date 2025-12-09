@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Outbreak Map{% endblock %}
+
+{% block head_scripts %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Disease Outbreak Map</h1>
+    <p>Recent disease reports from the community (last 7 days).</p>
+</header>
+<main>
+    <div id="map"></div>
+</main>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

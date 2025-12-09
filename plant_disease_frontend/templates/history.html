@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnosis History{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Diagnosis History & Treatment Tracking</h1>
+    <p>Select two records to compare their severity and track treatment progress.</p>
+</header>
+<main>
+    <div class="history-controls">
+        <button id="compare-btn" disabled>Compare Selected (2)</button>
+        <p id="comparison-result" class="comparison-result"></p>
+    </div>
+    <div id="history-list">
+        <p>Loading your diagnosis history...</p>
+    </div>
+</main>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

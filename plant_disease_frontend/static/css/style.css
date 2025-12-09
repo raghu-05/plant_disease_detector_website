@@ -1,0 +1,278 @@
+/* General Body and Container */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    padding-top: 80px; /* Space for fixed navbar */
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+header h1 { color: #2c5282; margin: 0; }
+
+/* Navbar */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 0 2rem;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c5282;
+    text-decoration: none;
+}
+.nav-links a {
+    color: #4a5568;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.nav-links a:hover { color: #2b6cb0; }
+
+/* Forms and Buttons */
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+input[type="file"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+button {
+    width: 100%; padding: 12px; background-color: #3182ce; color: white;
+    border: none; border-radius: 6px; font-size: 16px; font-weight: bold;
+    cursor: pointer; transition: background-color 0.2s;
+}
+button:hover { background-color: #2b6cb0; }
+.secondary-btn {
+    background-color: #718096;
+    margin-top: 10px;
+}
+
+.secondary-btn:hover {
+    background-color: #4a5568;
+}
+
+
+/* Image Preview */
+.image-preview-container { margin-top: 20px; text-align: center; }
+#image-preview { max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid #ddd; }
+
+/* Results and Loading */
+.hidden { display: none !important; }
+#results-section, #diagnosis-section, #treatment-section { margin-top: 30px; }
+#diagnosis-content {
+    background-color: #f7fafc; border: 1px solid #e2e8f0; padding: 20px;
+    border-radius: 8px;
+}
+#treatment-section {
+    background-color: #f7fafc; border: 1px solid #e2e8f0; padding: 20px;
+    border-radius: 8px;
+}
+.treatment-request { margin-top: 20px; }
+.save-status {
+    font-size: 0.9em;
+    color: green;
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 500;
+    height: 1.2em; /* Reserve space to prevent layout shift */
+}
+#loading-spinner { text-align: center; padding: 40px 0; }
+.spinner {
+    border: 6px solid #f3f3f3; border-top: 6px solid #3182ce; border-radius: 50%;
+    width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 15px;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Map */
+#map {
+    height: 600px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+/* History Page Styles */
+.history-controls {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.history-controls button {
+    width: auto;
+    padding: 10px 20px;
+}
+.history-controls button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+.comparison-result {
+    font-weight: bold;
+}
+.history-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background-color: #fdfdff;
+}
+.history-item:hover {
+    background-color: #f7fafc;
+}
+.history-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+}
+.history-details {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    align-items: center;
+}
+.history-disease {
+    font-weight: 600;
+}
+.history-severity, .history-date {
+    color: #4a5568;
+    font-size: 0.9em;
+}
+/* Retailer List Styles */
+#retailer-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+#retailer-list {
+    list-style: none;
+    padding: 0;
+}
+.retailer-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.retailer-item:last-child {
+    border-bottom: none;
+}
+.retailer-name {
+    font-weight: bold;
+}
+.retailer-distance {
+    float: right;
+    color: #4a5568;
+    font-size: 0.9em;
+}
+/* style.css */
+.recommendation {
+    font-size: 0.9em;
+    font-style: italic;
+    color: #c53030; /* A reddish color for emphasis */
+    margin-top: 10px;
+}
+/* Add this to your style.css if it's not already there */
+.hidden {
+    display: none;
+}
+/* Authentication Page Styles */
+.auth-form-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#login-form .form-group, #register-form .form-group {
+    margin-bottom: 25px; /* Increase spacing */
+}
+
+#login-form label, #register-form label {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #4a5568;
+}
+
+#login-form input[type="text"], 
+#login-form input[type="password"],
+#register-form input[type="text"],
+#register-form input[type="password"],
+#register-form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    box-sizing: border-box; /* Important for padding */
+    margin-top: 5px;
+    font-size: 1rem;
+}
+
+.error-message {
+    color: #c53030;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 15px;
+    height: 1em; /* Reserve space */
+}
+
+.auth-switch-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #4a5568;
+}
+
+.auth-switch-link a {
+    color: #3182ce;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch-link a:hover {
+    text-decoration: underline;
+}
+/* Forgot Password form input styling */
+#forgot-password-form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    box-sizing: border-box; /* Important for padding */
+    margin-top: 5px;
+    font-size: 1rem;
+}
+/* Download Button Styling */
+#download-plan-btn {
+    width: 100%;
+    margin-top: 15px; /* Adds space above the download button */
+}

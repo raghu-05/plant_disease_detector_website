@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+tensorflow
+opencv-python-headless
+google-generativeai
+python-multipart
+Pillow
+sqlalchemy
+passlib[bcrypt]
+python-jose[cryptography]
+fastapi[all]

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Plant Disease Analyzer{% endblock %}
+
+{% block head_scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Plant Disease Analyzer</h1>
+    <p>Upload a leaf image to identify diseases and get a treatment plan.</p>
+</header>
+
+<main>
+    <div class="upload-section">
+        <form id="upload-form">
+            <div class="form-group">
+                <label for="file-input">Choose an image:</label>
+                <input type="file" id="file-input" name="file" accept="image/*" required>
+            </div>
+            <button type="submit" id="analyze-btn">Diagnose</button>
+        </form>
+        <div class="image-preview-container">
+            <img id="image-preview" src="#" alt="Image Preview" class="hidden"/>
+        </div>
+    </div>
+
+    <div id="results-section" class="hidden">
+        
+        <div id="loading-spinner" class="hidden">
+            <div class="spinner"></div>
+            <p id="loading-text">Analyzing... Please wait.</p>
+        </div>
+        
+        <div id="results-content" class="hidden">
+            <h2>Analysis Results</h2>
+            <div class="results-grid">
+
+                <div class="diagnosis-card">
+                    <h3>Diagnosis</h3>
+                    <p><strong>Disease:</strong> <span id="disease-name"></span></p>
+                    <p><strong>Confidence:</strong> <span id="confidence"></span></p>
+                    <p><strong>Severity:</strong> <span id="severity"></span></p>
+                    <hr>
+                    <button id="save-diagnosis-btn" class="secondary-btn">Save Diagnosis for Tracking & Mapping</button>
+                    <p id="save-status" class="save-status"></p>
+                </div>
+
+                <div id="impact-card" class="diagnosis-card hidden">
+                    <h3>💰 Financial Impact Analysis</h3>
+                    <p><strong>Crop:</strong> <span id="impact-crop-name"></span></p>
+                    <p><strong>Potential Yield Loss:</strong> <span id="impact-yield-loss"></span>%</p>
+                    <p><strong>Potential Financial Loss:</strong> ₹<span id="impact-financial-loss"></span> per acre</p>
+                    <p class="recommendation">Action is recommended to prevent further loss.</p>
+                </div>
+
+                <div class="treatment-card">
+                    <h3>Get Treatment Plan</h3>
+                    <div class="treatment-request">
+                        <div class="form-group">
+                            <label for="language-select">Select Language:</label>
+                            <select id="language-select" name="language">
+                                <option value="English">English</option>
+                                <option value="Telugu">Telugu (తెలుగు)</option>
+                                <option value="Hindi">Hindi (हिन्दी)</option>
+                            </select>
+                        </div>
+                        <button id="get-treatment-btn">Get Plan</button>
+                    </div>
+                    <div id="treatment-plan-content" class="hidden">
+                        </div>
+                    <button id="download-plan-btn" class="secondary-btn hidden">Download Plan (.txt)</button>
+                    <div id="retailer-section" class="hidden">
+                        <h4>Nearby Agro Shops</h4>
+                        <ul id="retailer-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
