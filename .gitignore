@@ -1,9 +1,6 @@
 venv/
-env/
 __pycache__/
-*.pyc
-.env
-**/.env
-.DS_Store
+venv/
 *.h5
-plant_disease_backend/models/plant_disease_model.h5
+test_images/
+.env
