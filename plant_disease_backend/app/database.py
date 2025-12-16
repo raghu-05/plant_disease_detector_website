@@ -50,6 +50,24 @@ class DiagnosisLog(Base):
     timestamp = Column(DateTime, default=datetime.datetime.utcnow)  
     owner_id = Column(Integer, ForeignKey("users.id")) # <-- ADD THIS LINE
 
+# plant_disease_backend/app/database.py
+
+# 1. UPDATE THIS LINE at the top to include 'Text'
+from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, ForeignKey, Text
+
+# ... (keep all your existing code, engine, User, DiagnosisLog, etc.) ...
+
+# 2. ADD THIS CLASS at the bottom
+class Feedback(Base):
+    __tablename__ = "feedbacks"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    message = Column(Text, nullable=False)
+    timestamp = Column(DateTime, default=datetime.datetime.utcnow)
+
+    
 def create_db_and_tables():
     Base.metadata.create_all(bind=engine)
 

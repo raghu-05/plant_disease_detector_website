@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container about-container">
+    
+    <header class="about-header">
+        <h1>Empowering Farmers with AI</h1>
+        <p>An Integrated App for Plant Health Management Using Deep Learning and Generative AI.</p>
+    </header>
+
+    <section class="about-content">
+        <div class="card">
+            <h2>🌱 Our Vision</h2>
+            <p>
+                <strong>AgroDoctor AI</strong> is not just a disease detector; it is a 
+                <em>comprehensive agricultural decision-support system</em>. 
+                While traditional research focuses purely on classification accuracy, we answer the three most critical questions for a farmer: 
+                <strong>"How bad is the damage?"</strong>, <strong>"How much money will I lose?"</strong>, and <strong>"What is the exact treatment plan?"</strong>.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>📚 Research Foundation (Base Paper)</h2>
+            <p>
+                This project is built upon the state-of-the-art research published in <strong>IEEE Access (2024)</strong>, which demonstrated high-accuracy disease classification using Deep Learning.
+            </p>
+            
+            <div class="reference-box" style="background: #f0f7f4; padding: 20px; border-left: 5px solid #2e7d32; margin-top: 15px; border-radius: 5px;">
+                <h3 style="margin-top: 0; color: #1b5e20; font-size: 1.1rem;">"Improving Plant Disease Classification With Deep-Learning-Based Prediction Model Using Explainable Artificial Intelligence"</h3>
+                <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">
+                    <strong>Published in:</strong> IEEE Access, Vol. 12, July 2024.
+                </p>
+                <a href="https://ieeexplore.ieee.org/document/10599267" target="_blank" style="display: inline-block; background: #2e7d32; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 0.9rem;">
+                    View Base Paper [IEEE Xplore]
+                </a>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 0.95rem;">
+                <em><strong>The Research Gap:</strong> While this base paper achieved excellent accuracy and focused on "Explainable AI" to visualize decisions, it stopped at diagnosis. It did not address the <strong>severity</strong> of the infection or provide <strong>actionable financial advice</strong>.</em>
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🚀 Our Novel Modifications</h2>
+            <p>We extended the base research by adding <strong>Four Functional Layers</strong> that transform it from a "Lab Experiment" into a "Real-World Product":</p>
+            
+            <ul class="innovation-list" style="list-style: none; padding: 0; margin-top: 15px;">
+                <li style="background: #fff; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #fbc02d;">
+                    <strong>1. Quantification (Severity Scoring)</strong> 
+                    <br><span style="color: #666; font-size: 0.9rem;">We integrated <strong>OpenCV Color Segmentation (HSV)</strong> to calculate the exact percentage of the leaf area damaged (e.g., <em>"Severity: 45.2%"</em>), moving beyond simple "Healthy vs Diseased" labels.</span>
+                </li>
+
+                <li style="background: #fff; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #4285f4;">
+                    <strong>2. Generative AI Reasoning</strong> 
+                    <br><span style="color: #666; font-size: 0.9rem;">Instead of static hard-coded text, we integrated <strong>Google Gemini API</strong>. This allows our app to generate unique, context-aware <strong>7-Day Treatment Plans</strong> in regional languages (Telugu/Hindi) dynamically.</span>
+                </li>
+
+                <li style="background: #fff; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #ea4335;">
+                    <strong>3. Economic Impact Engine</strong> 
+                    <br><span style="color: #666; font-size: 0.9rem;">We developed a proprietary algorithm that correlates <em>Severity %</em> with <em>Market Yield Data</em> to estimate <strong>Financial Loss (in ₹)</strong>. This helps farmers decide if expensive treatment is worth the cost.</span>
+                </li>
+
+                <li style="background: #fff; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #9c27b0;">
+                    <strong>4. Hyper-Local Context</strong> 
+                    <br><span style="color: #666; font-size: 0.9rem;">We added <strong>Geolocation Services</strong> to map disease hotspots and locate nearby fertilizer retailers, creating a community-level defense system.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ Technologies Used</h2>
+            <div class="tech-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px;">
+                <div style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="display: block; color: #2e7d32;">EfficientNetV2</strong>
+                    <span style="font-size: 0.8rem;">Deep Learning</span>
+                </div>
+                <div style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="display: block; color: #2e7d32;">OpenCV</strong>
+                    <span style="font-size: 0.8rem;">Image Processing</span>
+                </div>
+                <div style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="display: block; color: #2e7d32;">Google Gemini</strong>
+                    <span style="font-size: 0.8rem;">Generative AI</span>
+                </div>
+                <div style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="display: block; color: #2e7d32;">FastAPI</strong>
+                    <span style="font-size: 0.8rem;">Backend Framework</span>
+                </div>
+                <div style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <strong style="display: block; color: #2e7d32;">PostgreSQL</strong>
+                    <span style="font-size: 0.8rem;">NeonDB Database</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h2>👨‍💻 Developed By</h2>
+            <div style="margin-top: 20px;">
+                <h3 style="color: #2c3e50; margin-bottom: 5px;">Arja Raghuveer</h3> 
+                <p style="color: #666; margin-bottom: 15px;">Full Stack AI Developer</p>
+                
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <a href="https://github.com/raghu-05" target="_blank" style="text-decoration: none; color: #333; border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem;">
+                        <span style="margin-right: 5px;">🐙</span> GitHub
+                    </a>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Contact Us / Feedback</h2>
+        <p>Have suggestions or facing issues? Let us know!</p>
+        
+        <form id="feedback-form">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message / Feedback</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your feedback here..." required></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">Submit Feedback</button>
+            <p id="feedback-status" class="status-msg"></p>
+        </form>
+    </section>
+
+</div>
+
+<script>
+    const feedbackForm = document.getElementById('feedback-form');
+    const feedbackStatus = document.getElementById('feedback-status');
+    const BACKEND_URL = 'http://127.0.0.1:8000'; 
+
+    feedbackForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        feedbackStatus.textContent = "Sending...";
+        feedbackStatus.style.color = "blue";
+
+        try {
+            const response = await fetch(`${BACKEND_URL}/submit-feedback/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, message })
+            });
+
+            if (response.ok) {
+                feedbackStatus.textContent = "✅ Thank you! We received your feedback.";
+                feedbackStatus.style.color = "green";
+                feedbackForm.reset();
+            } else {
+                throw new Error('Failed to send');
+            }
+        } catch (error) {
+            console.error(error);
+            feedbackStatus.textContent = "❌ Error sending feedback. Please try again.";
+            feedbackStatus.style.color = "red";
+        }
+    });
+</script>
+
+{% endblock %}

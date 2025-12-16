@@ -42,6 +42,13 @@ class DiagnosisLog(BaseModel):
     timestamp: datetime
     owner_id: int
 
+# --- ADD THIS AT THE BOTTOM OF app/schemas.py ---
+
+class FeedbackCreate(BaseModel):
+    name: str
+    email: str
+    message: str
+    
     # This config class is the magic that makes it work.
     # It tells Pydantic to read the data even if it's not a dict,
     # but an ORM model (like our SQLAlchemy model).

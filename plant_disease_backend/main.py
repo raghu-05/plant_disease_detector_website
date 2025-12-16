@@ -42,6 +42,30 @@ conf = ConnectionConfig(
 )
 # --- END NEW ---
 
+# plant_disease_backend/main.py
+
+# Change your import to this:
+from app.database import Feedback, get_db  # Import Feedback from database.py
+
+# ... (keep schemas import) ...
+from app.schemas import FeedbackCreate
+
+# ... (rest of the code) ...
+
+@app.post("/submit-feedback/")
+async def submit_feedback(feedback_data: FeedbackCreate, db: Session = Depends(get_db)):
+    # Create the database object
+    new_feedback = Feedback(
+        name=feedback_data.name,
+        email=feedback_data.email,
+        message=feedback_data.message
+    )
+    
+    db.add(new_feedback)
+    db.commit()
+    db.refresh(new_feedback)
+    
+    return {"message": "Feedback saved successfully"}
 # --- API Endpoints ---
 # --- AUTHENTICATION ENDPOINTS ---
 @app.post("/token", response_model=schemas.Token)
@@ -184,3 +208,8 @@ async def calculate_impact(disease_name: str, severity: float):
     """
     impact_data = economic_service.calculate_economic_impact(disease_name, severity)
     return impact_data
+
+@app.get("/view-feedbacks/")
+def read_feedbacks(db: Session = Depends(get_db)):
+    feedbacks = db.query(Feedback).all()
+    return feedbacks

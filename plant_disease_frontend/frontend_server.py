@@ -35,6 +35,10 @@ def forgot_password_page():
 @app.route('/reset-password')
 def reset_password_page():
     return render_template('reset_password.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
 # --- END NEW ---
 
 if __name__ == '__main__':
